@@ -1,0 +1,33 @@
+:root {
+  --f-texto: 'Lato', system-ui, sans-serif;
+  --f-mono: 'Fira Mono', ui-monospace, monospace;
+
+  --fondo: #faf6ef;
+  --superficie: #ffffff;
+  --superficie-2: #f0e9dd;
+  --texto: #1f1b16;
+  --suave: #645b50;
+  --linea: rgba(31, 27, 22, .12);
+  --acento: #b84a24;
+  --acento-2: #e8a33d;
+  --acento-texto: #ffffff;
+  --sombra: 0 12px 32px rgba(60, 40, 20, .14);
+
+  --radio: 22px;
+  --ancho: 1180px;
+  color-scheme: light;
+}
+
+:root.noche {
+  --fondo: #121214;
+  --superficie: #1c1c21;
+  --superficie-2: #27272e;
+  --texto: #f2ede4;
+  --suave: #aaa59b;
+  --linea: rgba(255, 255, 255, .13);
+  --acento: #f0814f;
+  --acento-2: #f2b857;
+  --acento-texto: #1a1008;
+  --sombra: 0 12px 32px rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}

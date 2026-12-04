@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Terral: hoteles y refugios en la selva, la sierra y la ciudad del Perú. Lugares para quedarse sin prisa.">
+<title>Terral · Hoteles y refugios en el Perú</title>
+</head>
+<body>
+<a class="salto" href="#ritmo">Saltar al contenido</a>
+<div class="progreso" id="progreso" aria-hidden="true"></div>
+
+<header class="barra" id="barra">
+  <a class="marca" href="#inicio">TERRAL</a>
+  <nav aria-label="Principal" id="nav">
+    <a href="#ritmo">Tu ritmo</a>
+    <a href="#estancias">Estancias</a>
+    <a href="#habitaciones">Habitaciones</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#dia">Un día</a>
+    <a href="#donde">Dónde</a>
+    <a href="#viaje">Arma tu viaje</a>
+    <a href="auth/login.php" class="solo-movil">Ingresar</a>
+  </nav>
+  <div class="acciones">
+    <a class="chip acceso" href="auth/login.php">Ingresar</a>
+    <button type="button" id="tema" class="chip" aria-pressed="false" aria-label="Cambiar entre modo día y noche">Modo noche</button>
+    <button type="button" id="menu" class="chip menu" aria-expanded="false" aria-controls="nav">Menú</button>
+  </div>
+</header>
+
+<section class="portada" id="inicio">
+  <img src="/src/img/techos.webp" alt="Techos de tejas y ventanales de madera frente a cerros nublados" id="fondo" fetchpriority="high" decoding="async">
+  <div class="portada-velo"></div>
+  <div class="portada-texto">
+    <p class="etiqueta">Sierra · Selva · Perú</p>
+    <h1>Lugares para quedarse <em>sin prisa.</em></h1>
+    <p class="lema">Tres estancias entre palmeras, valles y casonas de piedra. Desayuno de mercado, silencio y tiempo de sobra.</p>
+    <div class="portada-botones">
+      <a class="boton claro" href="#ritmo">Descubre tu ritmo</a>
+      <a class="boton fantasma" href="#estancias">Ver estancias</a>
+    </div>
+    <form class="rapida" id="rapida">
+      <label>Llegada y salida<input id="rango" type="text" placeholder="Elige tus fechas" readonly></label>
+      <label>Huéspedes
+        <select id="r-huespedes"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+      </label>
+      <button class="boton" type="submit">Ver precios</button>
+    </form>
+  </div>
+</section>
+
+<div class="cinta" aria-hidden="true"><div>
+  <span>Piscina entre palmeras • Chimenea encendida • Cerros al amanecer • Mesa de mercado • </span>
+  <span>Piscina entre palmeras • Chimenea encendida • Cerros al amanecer • Mesa de mercado • </span>
+</div></div>
+
+<section class="bloque" id="ritmo">
+  <h2>¿Qué necesitas hoy?</h2>
+  <div class="opciones" role="group" aria-label="Elige tu ritmo">
+    <button type="button" class="chip" data-ritmo="0" aria-pressed="true">Desconectar</button>
+    <button type="button" class="chip" data-ritmo="1" aria-pressed="false">Mirar lejos</button>
+    <button type="button" class="chip" data-ritmo="2" aria-pressed="false">Abrigarme</button>
+  </div>
+  <article class="ficha ritmo">
+    <div class="ficha-img"><img id="ritmo-img" src="/src/img/piscina.webp" alt="" loading="lazy" decoding="async"></div>
+    <div class="ficha-txt" aria-live="polite">
+      <p class="etiqueta" id="ritmo-lugar"></p>
+      <h3 id="ritmo-nombre"></h3>
+      <p id="ritmo-texto"></p>
+      <ul class="datos" id="ritmo-datos"></ul>
+      <p class="precio" id="ritmo-precio"></p>
+      <button type="button" class="boton" id="ritmo-reservar">Elegir este lugar</button>
+    </div>
+  </article>
+</section>
+
+<section class="bloque" id="estancias">
+  <h2>Estancias</h2>
+  <div class="pila" id="estancias-lista"></div>
+</section>
+
+<section class="bloque" id="habitaciones">
+  <h2>Habitaciones</h2>
+  <div class="opciones" role="group" aria-label="Filtrar habitaciones">
+    <button type="button" class="chip" data-f="-1" aria-pressed="true">Todas</button>
+    <button type="button" class="chip" data-f="0" aria-pressed="false">Cumbaza</button>
+    <button type="button" class="chip" data-f="1" aria-pressed="false">Urubamba</button>
+    <button type="button" class="chip" data-f="2" aria-pressed="false">Sillar</button>
+  </div>
+  <div class="swiper cuartos" id="cuartos"><div class="swiper-wrapper" id="cuartos-lista"></div></div>
+  <div class="flechas">
+    <button type="button" class="chip" id="c-prev" aria-label="Anterior">←</button>
+    <button type="button" class="chip" id="c-next" aria-label="Siguiente">→</button>
+  </div>
+</section>
+
+<section class="bloque" id="servicios">
+  <h2>Servicios</h2>
+  <div class="servicios" id="servicios-lista"></div>
+</section>
+
+<section class="dia" id="dia">
+  <img id="dia-img" src="/src/img/terrazas.webp" alt="" loading="lazy" decoding="async">
+  <div class="dia-panel">
+    <h2>Un día en Terral</h2>
+    <p class="hora" id="dia-hora"></p>
+    <p id="dia-texto" aria-live="polite"></p>
+    <div class="reloj">
+      <input type="range" id="reloj" min="0" max="4" step="1" value="0" aria-label="Hora del día">
+      <div class="marcas" id="marcas"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque" id="donde">
+  <h2>Dónde estamos</h2>
+  <div class="mapa-caja">
+    <div class="sedes" id="sedes"></div>
+    <div class="mapa-wrap">
+      <form class="buscador" id="buscador" role="search">
+        <input type="search" id="q" placeholder="Busca una ciudad o dirección" aria-label="Buscar en el mapa" autocomplete="off">
+        <button class="boton" type="submit">Buscar</button>
+      </form>
+      <ul class="resultados" id="resultados" hidden></ul>
+      <p class="nota" id="mapa-aviso" role="status"></p>
+      <div id="mapa" role="region" aria-label="Mapa de las estancias"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque" id="viaje">
+  <h2>Arma tu viaje</h2>
+  <div class="viaje">
+    <form id="form" novalidate>
+      <label for="lugar">Alojamiento<select id="lugar"></select></label>
+      <div class="doble">
+        <label for="llegada">Llegada<input type="date" id="llegada" required><span class="error-campo" data-error="llegada"></span></label>
+        <label for="salida">Salida<input type="date" id="salida" required><span class="error-campo" data-error="salida"></span></label>
+      </div>
+      <label for="huespedes">Huéspedes
+        <select id="huespedes"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+        <span class="error-campo" data-error="huespedes"></span>
+      </label>
+      <fieldset>
+        <legend>Suma experiencias (precio por persona)</legend>
+        <label class="extra"><input type="checkbox" value="35" data-nombre="Mesa de mercado"> Mesa de mercado <span>US$ 35</span></label>
+        <label class="extra"><input type="checkbox" value="50" data-nombre="Caminata con guía"> Caminata con guía <span>US$ 50</span></label>
+        <label class="extra"><input type="checkbox" value="25" data-nombre="Bosque temprano"> Bosque temprano <span>US$ 25</span></label>
+        <span class="error-campo" data-error="experiencias"></span>
+      </fieldset>
+      <fieldset class="datos-huesped">
+        <legend>Tus datos</legend>
+        <label for="nombre">Nombre completo<input type="text" id="nombre" autocomplete="name" maxlength="100" required placeholder="Lucía Ramos"><span class="error-campo" data-error="nombre"></span></label>
+        <div class="doble">
+          <label for="correo">Correo<input type="email" id="correo" autocomplete="email" maxlength="150" required placeholder="nombre@correo.com"><span class="error-campo" data-error="correo"></span></label>
+          <label for="telefono">Teléfono (opcional)<input type="tel" id="telefono" autocomplete="tel" maxlength="25" placeholder="+51 999 888 777"><span class="error-campo" data-error="telefono"></span></label>
+        </div>
+        <input type="text" id="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </fieldset>
+    </form>
+    <aside class="boleto" aria-live="polite">
+      <p class="etiqueta">Tu boleto</p>
+      <h3 id="b-lugar"></h3>
+      <p class="fechas" id="b-fechas"></p>
+      <ul id="b-detalle"></ul>
+      <p class="total" id="b-total"></p>
+      <div class="corte" aria-hidden="true"></div>
+      <button type="submit" form="form" class="boton claro" id="enviar">Consultar fechas</button>
+      <p id="aviso" role="status"></p>
+      <p class="nota">No se cobra nada ahora: confirmamos disponibilidad antes de cualquier pago.</p>
+    </aside>
+    <div class="exito" id="exito" hidden tabindex="-1">
+      <p class="etiqueta">Consulta recibida</p>
+      <h3 id="x-titulo">Gracias</h3>
+      <p id="x-texto"></p>
+      <dl id="x-datos"></dl>
+      <button type="button" class="boton" id="x-nueva">Hacer otra consulta</button>
+    </div>
+  </div>
+</section>
+
+<section class="bloque">
+  <h2>Mira de cerca</h2>
+  <div class="galeria" id="galeria"></div>
+</section>
+
+<section class="bloque">
+  <h2>Lo que cuentan</h2>
+  <div class="swiper opiniones" id="opiniones"><div class="swiper-wrapper">
+    <blockquote class="swiper-slide">
+      <div class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+      <p>Desayunamos mirando las terrazas y nadie nos apuró. Volvimos a la ciudad con otro ritmo.</p>
+      <div class="autor"><span class="avatar" aria-hidden="true">L</span><cite>Lucía R.<small>Lima</small></cite></div>
+    </blockquote>
+    <blockquote class="swiper-slide">
+      <div class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+      <p>La chimenea del salón fue el mejor plan de la noche. El personal conoce cada rincón de Arequipa.</p>
+      <div class="autor"><span class="avatar" aria-hidden="true">M</span><cite>Martin K.<small>Berlín</small></cite></div>
+    </blockquote>
+    <blockquote class="swiper-slide">
+      <div class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+      <p>Viajamos con nuestro perro y todo fue fácil: cama, cuenco y caminatas por el bosque.</p>
+      <div class="autor"><span class="avatar" aria-hidden="true">A</span><cite>Ana y Diego<small>Cusco</small></cite></div>
+    </blockquote>
+    <blockquote class="swiper-slide">
+      <div class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+      <p>Reservamos el traslado y la mesa de mercado desde la web. Llegamos y todo estaba listo.</p>
+      <div class="autor"><span class="avatar" aria-hidden="true">S</span><cite>Sofía M.<small>Bogotá</small></cite></div>
+    </blockquote>
+  </div><div class="swiper-pagination"></div></div>
+</section>
+
+<section class="bloque info">
+  <div>
+    <h2>Información práctica</h2>
+    <dl class="datos-hotel">
+      <div><span class="ico" aria-hidden="true">🔑</span><dt class="etiqueta">Check‑in</dt><dd>Desde las 15:00</dd></div>
+      <div><span class="ico" aria-hidden="true">🧳</span><dt class="etiqueta">Check‑out</dt><dd>Hasta las 12:00</dd></div>
+      <div><span class="ico" aria-hidden="true">🗣️</span><dt class="etiqueta">Idiomas</dt><dd>Español, inglés</dd></div>
+      <div><span class="ico" aria-hidden="true">💳</span><dt class="etiqueta">Pagos</dt><dd>Tarjeta, transferencia y efectivo</dd></div>
+      <div><span class="ico" aria-hidden="true">🎒</span><dt class="etiqueta">Equipaje</dt><dd>Guardamos tu maleta antes y después de tu estancia</dd></div>
+    </dl>
+  </div>
+  <div>
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Cómo reservo?</summary><p>Elige tu estancia en «Arma tu viaje», indica fechas y huéspedes y pulsa «Consultar fechas». Confirmamos la disponibilidad por correo antes de pedirte cualquier pago.</p></details>
+    <details><summary>¿Puedo cambiar mis fechas?</summary><p>Sí. Puedes cambiar tus fechas sin costo hasta 7 días antes de la llegada, según disponibilidad. Si cancelas con al menos 7 días de anticipación, no cobramos nada; después de ese plazo se cobra la primera noche.</p></details>
+    <details><summary>¿Aceptan niños y mascotas?</summary><p>Los niños son bienvenidos en todas las estancias y tenemos habitaciones familiares. Aceptamos mascotas pequeñas y medianas con aviso previo; te damos cama y cuenco. Indícalo al consultar.</p></details>
+    <details><summary>¿Hay traslado desde el aeropuerto?</summary><p>Sí. Indícalo al consultar y te enviamos el horario y la tarifa. Un chofer te espera con tu nombre al aterrizar.</p></details>
+    <details><summary>¿Tienen opciones para dietas especiales?</summary><p>Sí: vegetariana, vegana, sin gluten y otras. Avísanos al reservar y adaptamos el desayuno de mercado y la mesa de mercado.</p></details>
+    <details><summary>¿Qué pasa con el mal tiempo?</summary><p>Cada estancia tiene salón con chimenea, spa y actividades bajo techo, así que el día no se pierde si llueve.</p></details>
+  </div>
+</section>
+
+<section class="boletin">
+  <h2>Cartas desde los cerros</h2>
+  <form id="boletin" novalidate>
+    <label for="b-correo">Tu correo<input type="email" id="b-correo" required autocomplete="email" placeholder="nombre@correo.com"></label>
+    <input type="text" id="b-web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="boton" type="submit" id="b-enviar">Suscribirme</button>
+  </form>
+  <p id="b-aviso" role="status" class="nota"></p>
+</section>
+
+<footer>
+  <div class="pie">
+    <div><p class="etiqueta">Estancias</p><a href="#estancias">Cumbaza · Tarapoto</a><a href="#estancias">Urubamba · Cusco</a><a href="#estancias">Sillar · Arequipa</a></div>
+    <div><p class="etiqueta">Hotel</p><a href="#habitaciones">Habitaciones</a><a href="#servicios">Servicios</a><a href="#donde">Cómo llegar</a><a href="auth/login.php">Acceso del personal</a></div>
+    <div><p class="etiqueta">Contacto</p><a href="mailto:reservas@terral.pe">reservas@terral.pe</a><a href="tel:+51900000000">+51 900 000 000</a><span>Lima, Perú</span></div>
+    <!-- Plantilla: reemplaza los # por tus redes -->
+    <div><p class="etiqueta">Síguenos</p><a href="#">Instagram</a><a href="#">Facebook</a><a href="https://wa.me/51900000000" target="_blank" rel="noopener">WhatsApp</a></div>
+  </div>
+  <p class="gigante" aria-hidden="true">TERRAL</p>
+  <div class="etiqueta"><span>Lima, Perú</span><span><a href="mailto:reservas@terral.pe">reservas@terral.pe</a> · <a href="tel:+51900000000">+51 900 000 000</a></span><a href="#inicio">Volver arriba ↑</a></div>
+</footer>
+
+<dialog id="visor" aria-label="Galería ampliada">
+  <div class="swiper" id="visor-swiper"><div class="swiper-wrapper" id="visor-lista"></div></div>
+  <div class="visor-barra">
+    <div class="visor-nav">
+      <button type="button" class="chip" id="v-prev" aria-label="Foto anterior">←</button>
+      <div class="swiper-pagination"></div>
+      <button type="button" class="chip" id="v-next" aria-label="Foto siguiente">→</button>
+    </div>
+    <form method="dialog"><button class="chip">Cerrar ✕</button></form>
+  </div>
+</dialog>
+
+<button type="button" class="subir" id="subir" aria-label="Volver arriba" hidden>↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
